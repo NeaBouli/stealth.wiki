@@ -66,7 +66,13 @@ SecureCall protects against these attacker classes:
 | Accessibility spy detected | — | Alert | Auto-terminate call |
 | FLAG_SECURE | Optional | Default ON | Always enforced |
 | Crash reports | Opt-out | Disabled | Disabled |
-| IP address visible | Transient | Transient | Masked (GhostNet) |
+| Network-level IP processing | Transient (STUN/TURN) | Transient (STUN/TURN) | Transient (STUN/TURN) |
+
+The Google Play edition does not provide a VPN or IP-masking tunnel. Every
+edition can use the active Android network, including a VPN managed by Android
+or another trusted app. The direct Premium APK can additionally run an
+app-only WireGuard tunnel from a locally supplied configuration after Android
+consent; its private key is encrypted with Android Keystore.
 
 ## Anti-Recording Protection
 

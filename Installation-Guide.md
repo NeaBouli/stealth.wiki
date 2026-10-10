@@ -4,11 +4,15 @@
 
 The official and recommended way to install SecureCall.
 
+Google Play provides automatic updates for the Free edition. To meet Google Play's VpnService
+distribution requirements, that listing intentionally contains no app-owned VPN service. It can
+still use and indicate a VPN managed by Android or another installed provider.
+
 | Version | Description | Link |
 |---------|-------------|------|
 | **SecureCall** (Free) | E2E encrypted calls, 10 contacts, 15 min limit | [Google Play](https://play.google.com/store/apps/details?id=com.securecall.app.free) |
-| **SecureCall Pro** | Unlimited calls, HD audio, anti-recording | In-App Upgrade |
-| **SecureCall Premium** | Everything + GhostNet IP masking | In-App Upgrade |
+| **SecureCall Pro** | Unlimited calls, HD audio, anti-recording; no built-in VPN | [Direct APK](https://stealthx.tech/download.html) |
+| **SecureCall Premium** | Everything + automatic threat termination and optional app-managed WireGuard | [Direct Premium APK](https://stealthx.tech/download.html) |
 
 ## Option 2: GitHub Releases (Advanced Users)
 

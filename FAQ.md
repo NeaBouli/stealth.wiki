@@ -3,7 +3,7 @@
 ## General
 
 ### What is SecureCall?
-SecureCall is an Android app for end-to-end encrypted voice calls. Every call is encrypted using XChaCha20-Poly1305 with X25519 key exchange and Double Ratchet forward secrecy. The cryptographic engine is written in Rust, and the complete source code is publicly available on GitHub.
+SecureCall is an Android app for end-to-end encrypted voice calls. Every call is encrypted using XChaCha20-Poly1305 with a fresh X25519 key pair per call (per-call forward secrecy); no Double Ratchet, no in-call rekeying. The cryptographic engine is written in Rust, and the complete source code is publicly available on GitHub.
 
 ### Can you listen to my calls?
 No. Calls are encrypted end-to-end. Encryption keys are generated on your device and never sent to our servers. We are technically unable to decrypt your calls, even if compelled by a court order.
@@ -21,8 +21,8 @@ Transparency builds trust. By publishing our source code, we allow security rese
 
 ### What data do you collect?
 - **Free:** Optional anonymous crash reports only (opt-out in Settings)
-- **Pro:** Nothing
-- **Premium:** Absolutely nothing — not even your IP address (masked via GhostNet)
+- **Pro / Premium:** No crash reports and no analytics
+- **All tiers:** The signaling service processes connection metadata (for example your IP address) transiently to set up calls. Call audio never goes to the signaling service.
 
 No call logs, no contacts, no analytics — on any tier.
 
@@ -66,7 +66,7 @@ Yes. An internal security audit was conducted in February 2026. All 7 Critical a
 | Screen Capture Detection | — | Yes | Yes |
 | Anti-Recording Protection | — | Block | Auto-Terminate |
 | Spy App Detection | — | Yes | Yes |
-| GhostNet IP Masking | — | — | Yes |
+| App-managed WireGuard (direct Premium APK only) | — | — | Optional |
 | Crash Reports | Opt-out | Disabled | Disabled |
 | Telemetry | Minimal | Zero | Zero |
 

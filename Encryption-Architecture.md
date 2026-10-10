@@ -8,7 +8,7 @@ SecureCall uses proven, peer-reviewed cryptographic algorithms:
 |-----------|-----------|---------|
 | **Symmetric Encryption** | XChaCha20-Poly1305 | 256-bit AEAD cipher with 192-bit extended nonce |
 | **Key Exchange** | X25519 | Elliptic Curve Diffie-Hellman on Curve25519 |
-| **Forward Secrecy** | Double Ratchet | Per-session key derivation with ratcheting |
+| **Forward Secrecy** | Per-call ephemeral X25519 + HKDF | Fresh key pair and session key for every call; no Double Ratchet, no in-call rekeying |
 | **Key Derivation** | HKDF-SHA256 | HMAC-based key derivation function |
 | **Transport** | DTLS-SRTP | Encrypted peer-to-peer media transport |
 | **Audio Codec** | Opus | 48kHz, adaptive bitrate 6-510 kbps |

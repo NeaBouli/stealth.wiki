@@ -6,7 +6,7 @@
 **Your voice belongs to you.**
 </div>
 
-Welcome to the SecureCall documentation! SecureCall is an Android app for end-to-end encrypted voice calls, built with a Rust cryptography engine and zero metadata collection.
+Welcome to the SecureCall documentation! SecureCall is an Android app for end-to-end encrypted voice calls, built with a Rust cryptography engine and data-minimized signaling.
 
 ---
 
