@@ -1,8 +1,12 @@
-# Installation Guide
+> **CLASSIFICATION: RESTRICTED** | **DOCUMENT: SC-DEPLOY** | **DIVISION: StealthX // SecureCall**
 
-## Option 1: Google Play Store (Recommended)
+---
 
-The official and recommended way to install SecureCall.
+# FIELD DEPLOYMENT GUIDE
+
+---
+#### ████ OPTION 1: GOOGLE PLAY STORE (RECOMMENDED) ████
+---
 
 Google Play provides automatic updates for the Free edition. To meet Google Play's VpnService
 distribution requirements, that listing intentionally contains no app-owned VPN service. It can
@@ -14,17 +18,25 @@ still use and indicate a VPN managed by Android or another installed provider.
 | **SecureCall Pro** | Unlimited calls, HD audio, anti-recording; no built-in VPN | [Direct APK](https://stealthx.tech/download.html) |
 | **SecureCall Premium** | Everything + automatic threat termination and optional app-managed WireGuard | [Direct Premium APK](https://stealthx.tech/download.html) |
 
-## Option 2: GitHub Releases (Advanced Users)
+---
+#### ████ OPTION 2: GITHUB RELEASES (ADVANCED USERS) ████
+---
 
 > **Important:** SecureCall uses a Source-Available License. Building from source is not permitted. Download the official APK from GitHub Releases instead.
+
+Choose the APK matching the purchased tier. Only the separately distributed Premium APK includes
+the optional local WireGuard configuration after Android VPN consent. SecureCall supplies no VPN
+endpoint; the user must provide a valid configuration from their VPN provider.
 
 1. Go to [Releases](https://github.com/NeaBouli/stealth/releases)
 2. Download the latest `.apk` file
 3. On your Android device: Settings → Security → Enable "Unknown Sources"
-4. Open the downloaded APK and install
-5. Disable "Unknown Sources" after installation
+4. Open the downloaded APK and deploy
+5. Disable "Unknown Sources" after deployment
 
-## System Requirements
+---
+#### ████ MINIMUM ASSET SPECIFICATIONS ████
+---
 
 | Requirement | Minimum |
 |-------------|---------|
@@ -34,7 +46,9 @@ still use and indicate a VPN managed by Android or another installed provider.
 | **Permissions** | Microphone (required for calls) |
 | **Network** | WiFi or mobile data |
 
-## First Launch
+---
+#### ████ INITIAL FIELD SETUP ████
+---
 
 ### 1. Grant Permissions
 
@@ -64,11 +78,13 @@ Your unique, anonymous SecureCall ID is displayed in the app. Share this ID with
 3. Wait for connection — the encryption handshake takes 1-2 seconds
 4. The lock icon turns green when the call is encrypted
 
-## Troubleshooting
+---
+#### ████ FAULT DIAGNOSIS ████
+---
 
-### App won't install
+### App won't deploy
 - Check that you have enough storage space (50 MB)
-- Ensure "Unknown Sources" is enabled (for APK installs)
+- Ensure "Unknown Sources" is enabled (for APK deployments)
 - Try restarting your device
 
 ### Microphone permission denied
@@ -87,4 +103,6 @@ Your unique, anonymous SecureCall ID is displayed in the app. Share this ID with
 
 ---
 
-[← Back to Home](Home.md)
+> DOCUMENT END // CLASSIFICATION: RESTRICTED
+
+[← Return to Operations Center](Home.md)

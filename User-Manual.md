@@ -1,6 +1,12 @@
-# User Manual
+> **CLASSIFICATION: RESTRICTED** | **DOCUMENT: SC-OPS** | **DIVISION: StealthX // SecureCall**
 
-## Making a Call
+---
+
+# OPERATOR MANUAL
+
+---
+#### ████ ESTABLISHING COMMS ████
+---
 
 ### Starting a Call
 1. Open SecureCall
@@ -12,7 +18,10 @@
    - **Yellow** — Potential threat detected (recording app, etc.)
    - **Red** — Active threat detected
 
-### During a Call
+---
+#### ████ ACTIVE CHANNEL OPERATIONS ████
+---
+
 - **Speaker** — Toggle between earpiece and loudspeaker
 - **Mute** — Mute your microphone
 - **End Call** — Hang up
@@ -24,7 +33,9 @@
 | Pro | Unlimited |
 | Premium | Unlimited |
 
-## Security Features
+---
+#### ████ SECURITY COUNTERMEASURES ████
+---
 
 ### Screenshot Protection (FLAG_SECURE)
 - The call screen cannot be captured by screenshots or screen recording
@@ -49,7 +60,9 @@ During a call, the security status bar shows:
 - **Yellow Warning** — Non-critical threat detected (e.g., accessibility service)
 - **Red Alert** — Critical threat detected (e.g., active screen recording)
 
-## Settings
+---
+#### ████ CONFIGURATION ████
+---
 
 ### Audio Quality
 - **Standard** (Free tier) — Good quality for most connections
@@ -64,7 +77,16 @@ During a call, the security status bar shows:
 - **Crash reports** — Anonymous crash data (Free tier only, opt-out available)
 - **Delete all data** — Erase all local data (keys, contacts, settings)
 
-## Contacts
+### Network and VPNs
+- A green status LED appears only while SecureCall uses Android's active VPN route.
+- The Google Play edition contains no built-in VPN service and remains compatible with a VPN managed by Android or another trusted app.
+- The direct Premium APK can run an optional WireGuard tunnel after Android VPN consent. Only SecureCall is included in that tunnel, its configuration remains local, and its private key is encrypted with Android Keystore.
+- SecureCall automatically uses TURN relay when a direct WebRTC path is unavailable.
+- If a VPN blocks calling or registration, allow SecureCall in that provider's settings.
+
+---
+#### ████ CONTACT REGISTRY ████
+---
 
 ### Adding a Contact
 1. Tap **"+"** in the contact list
@@ -79,24 +101,31 @@ During a call, the security status bar shows:
 | Pro | Unlimited |
 | Premium | Unlimited |
 
-## Upgrading
+---
+#### ████ UPGRADING ████
+---
 
-### Free → Pro ($4.99/month)
-1. Open Settings → Subscription
-2. Tap "Upgrade to Pro"
-3. Complete purchase via Google Play
+### Current Status
+Paid controls are disabled. The app hides its complete purchase surface until a
+specific Google Play offer has passed purchase, restore, refund, revoke and RTDN
+tests for the same release.
 
-### Pro → Premium ($9.99/month)
-1. Open Settings → Subscription
-2. Tap "Upgrade to Premium"
-3. Complete purchase via Google Play
+### One-Time Lifetime Licences
+Buy once, use forever. Sales are not open yet and will remain closed until the VLABS shop goes live.
 
-### Cancel Subscription
-1. Google Play → Subscriptions
-2. Select SecureCall
-3. Tap "Cancel subscription"
-4. Features remain active until end of billing period
+- Pro (one-time): €15 incl. VAT, or €7.50 incl. VAT after eligible browser-only IFR holder proof
+- Premium (one-time): €25 incl. VAT, or €12.50 incl. VAT after eligible browser-only IFR holder proof
+- The Android app contains no wallet connection or IFR verification.
+- Sales remain closed until matching `PRODUCT_READY` and VLABS `FINANCE_READY`.
+
+### Licence Scope
+No subscriptions or recurring charges. A lifetime licence covers the purchased
+tier and supported versions for the installation edition stated in the offer.
+A Google Play tier entitlement does not add the direct Premium APK's WireGuard
+runtime. Applicable consumer rights and the terms shown before purchase apply.
 
 ---
 
-[← Back to Home](Home.md)
+> DOCUMENT END // CLASSIFICATION: RESTRICTED
+
+[← Return to Operations Center](Home.md)

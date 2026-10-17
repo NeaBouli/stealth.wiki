@@ -1,6 +1,12 @@
-# Frequently Asked Questions
+> **CLASSIFICATION: RESTRICTED** | **DOCUMENT: SC-FAQ** | **DIVISION: StealthX // SecureCall**
 
-## General
+---
+
+# INTELLIGENCE FAQ — BRIEFING
+
+---
+#### ████ GENERAL ████
+---
 
 ### What is SecureCall?
 SecureCall is an Android app for end-to-end encrypted voice calls. Every call is encrypted using XChaCha20-Poly1305 with a fresh X25519 key pair per call (per-call forward secrecy); no Double Ratchet, no in-call rekeying. The cryptographic engine is written in Rust, and the complete source code is publicly available on GitHub.
@@ -12,32 +18,38 @@ No. Calls are encrypted end-to-end. Encryption keys are generated on your device
 No. SecureCall generates an anonymous ID on your device. No personal information is required.
 
 ### Is SecureCall available for iOS?
-Not yet. An iOS version is planned but not under active development. The Rust crypto engine is cross-platform, so the core security will be identical.
+Not yet. An iOS version is planned but not under active development. The Rust crypto engine is cross-platform, so the core security will be identical. The planned iOS client will support external device VPNs but will not provide its own VPN tunnel.
+
+### Does SecureCall include a VPN?
+The Google Play edition contains no built-in VPN service. It follows a VPN managed by Android or another trusted app and shows a green status LED while SecureCall uses that route. The separately distributed Premium APK can also run an optional, app-only WireGuard tunnel after Android VPN consent. Its configuration remains local and its private key is protected by Android Keystore.
 
 ### Why is the source code public?
 Transparency builds trust. By publishing our source code, we allow security researchers, journalists, and privacy advocates to verify that our encryption works as claimed. Security through obscurity is no security at all.
 
-## Privacy & Data
+---
+#### ████ PRIVACY & DATA ████
+---
 
 ### What data do you collect?
-- **Free:** Optional anonymous crash reports only (opt-out in Settings)
-- **Pro / Premium:** No crash reports and no analytics
-- **All tiers:** The signaling service processes connection metadata (for example your IP address) transiently to set up calls. Call audio never goes to the signaling service.
+- **Free:** Ads and optional crash reporting where enabled
+- **Pro/Premium:** No ads and no crash reporting
 
-No call logs, no contacts, no analytics — on any tier.
+No call content, recordings, contact uploads, or persistent server-side call history are stored. FCM and STUN/TURN process the limited technical data required for push delivery and WebRTC connectivity, as documented in the Privacy Policy.
 
 ### Do you comply with GDPR?
-Yes. SecureCall complies with the EU GDPR and the German BDSG. Since we collect virtually no personal data, most GDPR rights are satisfied by default. StealthX is based in Germany.
+SecureCall is designed for GDPR-aligned data minimization. Operational processing by FCM, STUN/TURN, ads, and optional crash reporting is documented in the Privacy Policy. StealthX is operated by Vendetta Labs in Greece (EU).
 
 ### Can law enforcement access my calls?
 No. We cannot provide call content because we do not have it. End-to-end encryption means only the two call participants possess the decryption keys.
 
-## Security
+---
+#### ████ SECURITY ████
+---
 
 ### What encryption does SecureCall use?
 - **Symmetric:** XChaCha20-Poly1305 (256-bit AEAD, 192-bit nonce)
 - **Key Exchange:** X25519 (ECDH on Curve25519)
-- **Forward Secrecy:** Double Ratchet protocol
+- **Forward Secrecy:** per-call ephemeral X25519 + HKDF session key (no Double Ratchet)
 - **Key Derivation:** HKDF-SHA256
 - **Implementation:** Native Rust via JNI
 
@@ -55,9 +67,11 @@ Rust guarantees memory safety at compile time, eliminating buffer overflows, use
 ### Has SecureCall been audited?
 Yes. An internal security audit was conducted in February 2026. All 7 Critical and 18 High findings were fixed. See the [Security Audit Report](Security-Audit.md).
 
-## Tier Comparison
+---
+#### ████ TIER COMPARISON ████
+---
 
-| Feature | Free | Pro ($4.99/mo or $15 Lifetime) | Premium ($9.99/mo or $25 Lifetime) |
+| Feature | Free | Pro (€15 incl. VAT, one-time lifetime) | Premium (€25 incl. VAT, one-time lifetime) |
 |---------|------|-------------------------------|-----------------------------------|
 | E2E Encrypted Calls | Yes | Yes | Yes |
 | Audio Quality | Standard | HD (48kHz Opus) | HD (48kHz Opus) |
@@ -66,33 +80,36 @@ Yes. An internal security audit was conducted in February 2026. All 7 Critical a
 | Screen Capture Detection | — | Yes | Yes |
 | Anti-Recording Protection | — | Block | Auto-Terminate |
 | Spy App Detection | — | Yes | Yes |
-| App-managed WireGuard (direct Premium APK only) | — | — | Optional |
+| External device VPN compatibility | Yes | Yes | Yes |
 | Crash Reports | Opt-out | Disabled | Disabled |
 | Telemetry | Minimal | Zero | Zero |
 
-## Billing
+---
+#### ████ BILLING ████
+---
 
 ### What are Forever Licenses?
-Forever Licenses are **one-time purchases** that give you lifetime access to Pro or Premium — no subscription needed. Only 100 licenses are available per tier. The price starts low and increases automatically with each sale:
+Forever Licences are **one-time lifetime licences** for the purchased tier and supported versions of the installation edition stated in the offer. Buy once, use forever. Final prices are:
 
-- **PRO Lifetime:** Starts at $15, rises to $50 at sellout (100 licenses)
-- **PREMIUM Lifetime:** Starts at $25, rises to $100 at sellout (100 licenses)
+- **PRO Lifetime:** €15 incl. VAT
+- **PREMIUM Lifetime:** €25 incl. VAT
 
-Once sold out, only monthly/yearly subscriptions remain. The remaining license count and next price are shown live in the app's Upgrade screen.
+Sales remain unavailable until SecureCall records PRODUCT_READY and the private VLABS operator records FINANCE_READY for the same catalog version.
 
-### Lifetime vs. Subscription — what should I choose?
-- **Lifetime:** Pay once, own forever. Best value for long-term users. Includes all future updates. Available only while licenses last.
-- **Subscription:** Pay monthly or yearly. Cancel anytime. Always available.
+### Is paid access one-time only?
+No subscriptions, one-time only. There are no recurring charges. Statutory refund rights and the licence terms apply.
 
-### How do I upgrade or cancel?
-Subscriptions are managed through Google Play. To cancel: Google Play → Subscriptions → SecureCall → Cancel. Features remain active until end of billing period. Lifetime purchases never expire.
+### How do I upgrade?
+Sales are not open yet and will remain closed until the VLABS shop goes live. Future offers will show the exact price, licence scope, activation instructions and terms before purchase.
 
 ### Do you see my payment information?
-No. All payments are processed through Google Play Billing. We never see your credit card or billing details.
+No SecureCall payment flow is currently active. Payment and fiscal processing will be controlled by the applicable store and the private VLABS finance service at launch.
 
 ### How do I delete my data?
 Settings → Delete All Data → Uninstall. Since we don't store data on servers, uninstalling removes all traces.
 
 ---
 
-[← Back to Home](Home.md)
+> DOCUMENT END // CLASSIFICATION: RESTRICTED
+
+[← Return to Operations Center](Home.md)
